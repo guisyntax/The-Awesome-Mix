@@ -3,24 +3,24 @@ let dias = [];
 let idTocando = 0;
 let jaRegistrou = false;
 
-function carregarDados() {
-    fetch(`/mix/faixas/${idUsuario}`).then(function (resposta) {
-        resposta.json().then(function (json) {
+function carregarDados(){
+    fetch(`/mix/faixas/${idUsuario}`).then(function (resposta){
+        resposta.json().then(function (json){
             faixas = json;
-            desenhar();
-        });
-    }).catch(function (erro) {
-        console.log(erro);
-    });
+            desenhar()
+        })
+    }).catch(function(erro){
+        console.log(erro)
+    }),
 
-    fetch(`/mix/dias/${idUsuario}`).then(function (resposta) {
-        resposta.json().then(function (json) {
+    fetch(`/mix/dias/${idUsuario}`).then(function(resposta){
+        resposta.json().then(function(json){
             dias = json;
-            desenhar();
-        });
-    }).catch(function (erro) {
-        console.log(erro);
-    });
+            desenhar()
+        })
+    }).catch(function(erro){
+        console.log(erro)
+    })
 }
 
 function desenhar() {
@@ -203,6 +203,47 @@ function registrar() {
     }).catch(function (erro) {
         console.log(erro);
     });
+}
+
+
+
+let volumeSlider = document.getElementById("volume_slider");
+let volumeBtn = document.getElementById("volume_btn");
+
+player.volume = 0.5;
+
+volumeSlider.addEventListener("input", function () {
+    player.volume = Number(this.value);
+
+    atualizarIconeVolume();
+});
+
+volumeBtn.addEventListener("click", function () {
+    if (player.volume > 0) {
+        player.dataset.volumeAnterior = player.volume;
+
+        player.volume = 0;
+        volumeSlider.value = 0;
+    } else {
+        let volumeAnterior = Number(player.dataset.volumeAnterior) || 0.5;
+
+        player.volume = volumeAnterior;
+        volumeSlider.value = volumeAnterior;
+    }
+
+    atualizarIconeVolume();
+});
+
+function atualizarIconeVolume() {
+    let icone = volumeBtn.querySelector("i");
+
+    if (player.volume == 0) {
+        icone.className = "fa-solid fa-volume-xmark";
+    } else if (player.volume < 0.5) {
+        icone.className = "fa-solid fa-volume-low";
+    } else {
+        icone.className = "fa-solid fa-volume-high";
+    }
 }
 
 carregarDados();

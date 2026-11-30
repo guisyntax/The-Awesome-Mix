@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +10,13 @@
     <link rel="stylesheet" href="./css/mix.css">
     <link rel="stylesheet" href="./css/mix-faixas.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/img/tape.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <header class="header">
         <nav class="container-menu">
@@ -40,7 +43,7 @@
 
     <div class="container-btn-faixas-album">
         <a class="aba ativo btn-faixas" href="./mix.html">Faixas</a>
-        
+
     </div>
 
     <div class="container-mix-select">
@@ -98,8 +101,8 @@
                 <i class="fa-brands fa-instagram"></i>
                 <p>Instagram</p>
             </a>
-            <a href="https://linkedin.com/in/guilherme-sousa-pinheiro-1ba516299" target="_blank" rel="noopener noreferrer"
-                aria-label="LinkedIn">
+            <a href="https://linkedin.com/in/guilherme-sousa-pinheiro-1ba516299" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin-in"></i>
                 <p>LinkedIn</p>
             </a>
@@ -118,12 +121,23 @@
             <span id="p_artista">Escolha uma faixa</span>
         </div>
         <button class="pbtn" id="p_btn" onclick="pausarOuTocar()">▶</button>
+
+        <div class="volume-wrapper">
+            <div class="volume-popup" id="volume_popup">
+                <input type="range" id="volume_slider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+
+            <button class="volume-btn" id="volume_btn">
+                <i class="fa-solid fa-volume-high"></i>
+            </button>
+        </div>
+
         <div class="prog" id="p_barra"></div>
-        <div class="tempo" id="p_tempo">0s / 0s</div>
         <audio id="player" ontimeupdate="atualizarPlayer()" onended="terminou()"></audio>
     </div>
 
     <script src="./js/mix-comum.js"></script>
     <script src="./js/mix-faixas.js"></script>
 </body>
+
 </html>
