@@ -210,29 +210,30 @@ function registrar() {
 let volumeSlider = document.getElementById("volume_slider");
 let volumeBtn = document.getElementById("volume_btn");
 
-player.volume = 0.5;
+if (volumeSlider && volumeBtn && player) {
+    player.volume = 0.5;
 
-volumeSlider.addEventListener("input", function () {
-    player.volume = Number(this.value);
+    volumeSlider.addEventListener("input", function () {
+        player.volume = Number(this.value);
+        atualizarIconeVolume();
+    });
 
-    atualizarIconeVolume();
-});
+    volumeBtn.addEventListener("click", function () {
+        if (player.volume > 0) {
+            player.dataset.volumeAnterior = player.volume;
 
-volumeBtn.addEventListener("click", function () {
-    if (player.volume > 0) {
-        player.dataset.volumeAnterior = player.volume;
+            player.volume = 0;
+            volumeSlider.value = 0;
+        } else {
+            let volumeAnterior = Number(player.dataset.volumeAnterior) || 0.5;
 
-        player.volume = 0;
-        volumeSlider.value = 0;
-    } else {
-        let volumeAnterior = Number(player.dataset.volumeAnterior) || 0.5;
+            player.volume = volumeAnterior;
+            volumeSlider.value = volumeAnterior;
+        }
 
-        player.volume = volumeAnterior;
-        volumeSlider.value = volumeAnterior;
-    }
-
-    atualizarIconeVolume();
-});
+        atualizarIconeVolume();
+    });
+}
 
 function atualizarIconeVolume() {
     let icone = volumeBtn.querySelector("i");

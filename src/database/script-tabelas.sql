@@ -74,3 +74,21 @@ insert into musica (titulo, artista, arquivo, origem, fkAlbum) values
 ('I Wanna Be Sedated', 'Ramones', 'assets/audio/guilherme/i-wanna-be-sedated.mp3', 'Guilherme', 13),
 ('Messages from the Stars', 'The Rah Band', 'assets/audio/guilherme/message-from-the-stars.mp3', 'Guilherme', 14),
 ('My Own Summer (Shove It)', 'Deftones', 'assets/audio/guilherme/my-own-summer.mp3', 'Guilherme', 15);
+
+insert into musica (titulo, artista, arquivo, origem, fkAlbum) values
+('I Ran (So Far Away)', 'A Flock Of Seagulls', 'assets/audio/guilherme/i-ran-so-far-away.mp3', 'Guilherme', 16),
+('Blitzkrieg Bop', 'Ramones', 'assets/audio/guilherme/blitzkrieg-bop.mp3', 'Guilherme', 17),
+('Livin On A Prayer', 'Bon Jovi', 'assets/audio/guilherme/livin-on-a-prayer.mp3', 'Guilherme', 18),
+('Bulls on Parade', 'Rage Against The Machine', 'assets/audio/guilherme/bulls-on-parade.mp3', 'Guilherme', 19),
+('Immigrant Song' ,'Led Zeppelin', 'assets/audio/guilherme/immigrant-song.mp3', 'Guilherme', 20),
+('Memory' ,'silver', 'assets/audio/peter/memory.mp3', 'Peter', 21),
+('Heroes - 2017 Remaster', 'David Bowie', 'assets/audio/guilherme/heroes-2017-remaster.mp3', 'Guilherme',22);
+
+insert into album (idAlbum, nome, capa) values
+(16,'A Flock Of Seagulls','assets/img/capas/a-flock-of-seagulls.jpg'),
+(17,'40th Anniversary Deluxe Edition', 'assets/img/capas/40-anniversary-deluxe-edition.jpg'),
+(18,'Slippery When Wet', 'assets/img/capas/slippery-when-wet.jpg'),
+(19,'Bulls On Parade', 'assets/img/capas/bulls-on-parade.jpg'),
+(20,'Led Zeppelin III (Remaster)', 'assets/img/capas/led-zeppelin-III-(remaster).jpg'),
+(21,'Silver', 'assets/img/capas/silver.jpg'),
+(22,'"Heroes" - 2017 Remaster', 'assets/img/capas/heroes-2017-remaster.jpg');
