@@ -138,6 +138,7 @@
     border-radius: 50px;
     font-weight: bold;
     background-color: rgb(7, 1, 15);
+    gap: 80px;
 }
 
 .btn-entrar-cadastrar:first-child{
@@ -156,6 +157,7 @@
     padding: 10px;
     opacity: 70%;
     transition: 0.5s;
+
 }
 
 .btn-entrar-cadastrar:last-child:hover{
