@@ -5,20 +5,20 @@ let jaRegistrou = false;
 
 function carregarDados(){
     fetch(`/mix/faixas/${idUsuario}`).then(function (resposta){
-        resposta.json().then(function (json){
+        resposta.json().then(function(json){
             faixas = json;
             desenhar()
         })
-    }).catch(function(erro){
+    }).catch(function (erro){
         console.log(erro)
     }),
 
-    fetch(`/mix/dias/${idUsuario}`).then(function(resposta){
-        resposta.json().then(function(json){
+    fetch(`/mix/dias/${idUsuario}`).then(function (resposta){
+        resposta.json().then(function (json){
             dias = json;
             desenhar()
         })
-    }).catch(function(erro){
+    }).catch(function (erro){
         console.log(erro)
     })
 }

@@ -21,7 +21,7 @@ function listarDias(idUsuario) {
         select date_format(ouvidoEm, '%d/%m') as dia, count(*) as total
         from reproducao
         where fkUsuario = ${idUsuario}
-        and ouvidoEm >= date_sub(curdate(), interval 6 day)
+        and ouvidoEm >= date_sub(curdate(), interval 8 day)
         group by dia
         order by min(ouvidoEm);
     `;
